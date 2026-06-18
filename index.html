@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinTech Manager — Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-slate-50 font-inter text-slate-800 min-h-screen">
+    <!-- NAVBAR -->
+    <nav class="navbar sticky top-0 z-50">
+      <div
+        class="max-w-7xl mx-auto px-4 flex items-center justify-between h-14"
+      >
+        <!-- Logo -->
+        <div class="flex items-center gap-2">
+          <div class="logo-mark">
+            <span>FM</span>
+          </div>
+          <span class="brand-name hidden sm:block">FinTech Manager</span>
+        </div>
+
+        <!-- Desktop nav links -->
+        <div class="hidden md:flex items-center gap-1">
+          <a href="#" class="nav-link active">
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke-width="2" />
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke-width="2" />
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke-width="2" />
+              <rect
+                x="14"
+                y="14"
+                width="7"
+                height="7"
+                rx="1"
+                stroke-width="2"
+              />
+            </svg>
+            Dashboard
+          </a>
+          <a href="#" class="nav-link">
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="12" cy="12" r="9" stroke-width="2" />
+              <path d="M12 8v4l2 2" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            Nova Transação
+          </a>
+          <a href="#" class="nav-link">
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M3 10h18M7 3v4M17 3v4M4 21h16a1 1 0 001-1V8a1 1 0 00-1-1H4a1 1 0 00-1 1v12a1 1 0 001 1z"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            Dívidas
+          </a>
+          <a href="#" class="nav-link">
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 22a10 10 0 100-20 10 10 0 000 20z"
+                stroke-width="2"
+              />
+              <path d="M12 6v6l4 2" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            Metas
+          </a>
+          <a href="#" class="nav-link">
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <polyline
+                points="22 7 13.5 15.5 8.5 10.5 2 17"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <polyline
+                points="16 7 22 7 22 13"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Investimentos
+          </a>
+        </div>
+
+        <!-- Mobile hamburger -->
+        <button class="md:hidden text-slate-300 p-2" id="menuBtn">
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M4 6h16M4 12h16M4 18h16"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile menu -->
+      <div class="md:hidden hidden mobile-menu" id="mobileMenu">
+        <div class="px-4 py-3 flex flex-col gap-1 border-t border-slate-700">
+          <a href="#" class="nav-link active">Dashboard</a>
+          <a href="#" class="nav-link">Nova Transação</a>
+          <a href="#" class="nav-link">Dívidas</a>
+          <a href="#" class="nav-link">Metas</a>
+          <a href="#" class="nav-link">Investimentos</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+      <!-- Page Header -->
+      <div class="mb-8">
+        <h1 class="page-title">Visão Geral Financeira</h1>
+        <p class="text-slate-400 text-sm mt-1">
+          Acompanhe sua saúde financeira em tempo real
+        </p>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <!-- Receitas -->
+        <div class="kpi-card">
+          <div class="flex items-start justify-between mb-4">
+            <div class="kpi-icon kpi-green">
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <polyline
+                  points="22 7 13.5 15.5 8.5 10.5 2 17"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <polyline
+                  points="16 7 22 7 22 13"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <span class="badge-green">+12%</span>
+          </div>
+          <p class="kpi-label">Receitas do Mês</p>
+          <p class="kpi-value">R$ 5.800</p>
+        </div>
+
+        <!-- Despesas -->
+        <div class="kpi-card">
+          <div class="flex items-start justify-between mb-4">
+            <div class="kpi-icon kpi-red">
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <polyline
+                  points="22 17 13.5 8.5 8.5 13.5 2 7"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <polyline
+                  points="16 17 22 17 22 11"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <span class="badge-red">+8%</span>
+          </div>
+          <p class="kpi-label">Despesas do Mês</p>
+          <p class="kpi-value">R$ 3.900</p>
+        </div>
+
+        <!-- Saldo -->
+        <div class="kpi-card kpi-highlight">
+          <div class="flex items-start justify-between mb-4">
+            <div class="kpi-icon kpi-blue">
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <rect
+                  x="2"
+                  y="5"
+                  width="20"
+                  height="14"
+                  rx="2"
+                  stroke-width="2"
+                />
+                <path d="M2 10h20" stroke-width="2" />
+              </svg>
+            </div>
+            <span class="badge-blue">Saldo</span>
+          </div>
+          <p class="kpi-label">Saldo Atual</p>
+          <p class="kpi-value">R$ 12.450</p>
+        </div>
+
+        <!-- Meta de Economia -->
+        <div class="kpi-card">
+          <div class="flex items-start justify-between mb-4">
+            <div class="kpi-icon kpi-purple">
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 22a10 10 0 100-20 10 10 0 000 20z"
+                  stroke-width="2"
+                />
+                <path d="M12 6v6l4 2" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="badge-purple">75%</span>
+          </div>
+          <p class="kpi-label">Meta de Economia</p>
+          <p class="kpi-value">R$ 7.500</p>
+          <div class="mt-3">
+            <div class="progress-track">
+              <div class="progress-fill bg-violet-500" style="width: 75%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <!-- Fluxo de Caixa -->
+        <div class="card lg:col-span-2">
+          <div class="mb-5">
+            <h2 class="section-title">Fluxo de Caixa</h2>
+            <p class="text-slate-400 text-xs mt-0.5">
+              Comparativo mensal de receitas e despesas
+            </p>
+          </div>
+
+          <!-- Bar Chart (pure CSS/SVG) -->
+          <div class="chart-area">
+            <div class="chart-y-labels">
+              <span>6000</span>
+              <span>4500</span>
+              <span>3000</span>
+              <span>1500</span>
+              <span>0</span>
+            </div>
+            <div class="chart-bars-wrap">
+              <!-- Gridlines -->
+              <div class="chart-grid">
+                <div class="grid-line"></div>
+                <div class="grid-line"></div>
+                <div class="grid-line"></div>
+                <div class="grid-line"></div>
+              </div>
+              <!-- Month groups -->
+              <div class="bars-container">
+                <!-- Out -->
+                <div class="month-group">
+                  <div class="bar-pair">
+                    <div class="bar bar-receita" style="height: 75%"></div>
+                    <div class="bar bar-despesa" style="height: 50%"></div>
+                  </div>
+                  <span class="month-label">Out</span>
+                </div>
+                <!-- Nov -->
+                <div class="month-group">
+                  <div class="bar-pair">
+                    <div class="bar bar-receita" style="height: 60%"></div>
+                    <div class="bar bar-despesa" style="height: 55%"></div>
+                  </div>
+                  <span class="month-label">Nov</span>
+                </div>
+                <!-- Dez -->
+                <div class="month-group">
+                  <div class="bar-pair">
+                    <div class="bar bar-receita" style="height: 80%"></div>
+                    <div class="bar bar-despesa" style="height: 62%"></div>
+                  </div>
+                  <span class="month-label">Dez</span>
+                </div>
+                <!-- Jan -->
+                <div class="month-group">
+                  <div class="bar-pair">
+                    <div class="bar bar-receita" style="height: 65%"></div>
+                    <div class="bar bar-despesa" style="height: 58%"></div>
+                  </div>
+                  <span class="month-label">Jan</span>
+                </div>
+                <!-- Fev -->
+                <div class="month-group">
+                  <div class="bar-pair">
+                    <div class="bar bar-receita" style="height: 90%"></div>
+                    <div class="bar bar-despesa" style="height: 53%"></div>
+                  </div>
+                  <span class="month-label">Fev</span>
+                </div>
+                <!-- Mar -->
+                <div class="month-group">
+                  <div class="bar-pair">
+                    <div class="bar bar-receita" style="height: 70%"></div>
+                    <div class="bar bar-despesa" style="height: 65%"></div>
+                  </div>
+                  <span class="month-label">Mar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 mt-4">
+            <div class="flex items-center gap-1.5">
+              <span class="legend-dot bg-emerald-500"></span>
+              <span class="text-xs text-slate-500">receitas</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="legend-dot bg-rose-500"></span>
+              <span class="text-xs text-slate-500">despesas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Despesas por Categoria -->
+        <div class="card">
+          <div class="mb-5">
+            <h2 class="section-title">Despesas por Categoria</h2>
+            <p class="text-slate-400 text-xs mt-0.5">Distribuição mensal</p>
+          </div>
+
+          <!-- Donut Chart (SVG) -->
+          <div class="flex justify-center my-4">
+            <div class="relative w-44 h-44">
+              <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+                <!-- Morada 38% -->
+                <circle
+                  class="donut-seg"
+                  cx="50"
+                  cy="50"
+                  r="35"
+                  stroke="#6366f1"
+                  stroke-width="20"
+                  stroke-dasharray="83.5 150.8"
+                  stroke-dashoffset="0"
+                />
+                <!-- Alimentação 30% -->
+                <circle
+                  class="donut-seg"
+                  cx="50"
+                  cy="50"
+                  r="35"
+                  stroke="#10b981"
+                  stroke-width="20"
+                  stroke-dasharray="65.9 150.8"
+                  stroke-dashoffset="-83.5"
+                />
+                <!-- Transporte 20% -->
+                <circle
+                  class="donut-seg"
+                  cx="50"
+                  cy="50"
+                  r="35"
+                  stroke="#f59e0b"
+                  stroke-width="20"
+                  stroke-dasharray="44 150.8"
+                  stroke-dashoffset="-149.4"
+                />
+                <!-- Lazer 12% -->
+                <circle
+                  class="donut-seg"
+                  cx="50"
+                  cy="50"
+                  r="35"
+                  stroke="#f43f5e"
+                  stroke-width="20"
+                  stroke-dasharray="26.4 150.8"
+                  stroke-dashoffset="-193.4"
+                />
+              </svg>
+              <div class="donut-center">
+                <span class="text-xs text-slate-400">Total</span>
+                <span class="text-sm font-bold text-slate-700">100%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2 mt-2">
+            <div class="donut-legend-item">
+              <span class="legend-dot bg-indigo-500"></span>
+              <span class="text-xs text-slate-600 flex-1">Moradia</span>
+              <span class="text-xs font-semibold text-slate-700">38%</span>
+            </div>
+            <div class="donut-legend-item">
+              <span class="legend-dot bg-emerald-500"></span>
+              <span class="text-xs text-slate-600 flex-1">Alimentação</span>
+              <span class="text-xs font-semibold text-slate-700">30%</span>
+            </div>
+            <div class="donut-legend-item">
+              <span class="legend-dot bg-amber-500"></span>
+              <span class="text-xs text-slate-600 flex-1">Transporte</span>
+              <span class="text-xs font-semibold text-slate-700">20%</span>
+            </div>
+            <div class="donut-legend-item">
+              <span class="legend-dot bg-rose-500"></span>
+              <span class="text-xs text-slate-600 flex-1">Lazer</span>
+              <span class="text-xs font-semibold text-slate-700">12%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Metas Financeiras -->
+      <div class="card">
+        <div class="mb-5">
+          <h2 class="section-title">Metas Financeiras em Andamento</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="meta-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="meta-title">Fundo de Emergência</span>
+              <svg
+                class="w-4 h-4 text-slate-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="12" cy="12" r="10" stroke-width="2" />
+                <path
+                  d="M12 8v4M12 16h.01"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div class="flex justify-between text-sm mb-2">
+              <span class="font-semibold text-indigo-600">R$ 7.500</span>
+              <span class="text-slate-400">R$ 10.000</span>
+            </div>
+            <div class="progress-track mb-2">
+              <div class="progress-fill bg-indigo-500" style="width: 75%"></div>
+            </div>
+            <p class="text-xs text-slate-400">Prazo: Dez/2026</p>
+          </div>
+
+          <div class="meta-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="meta-title">Viagem Internacional</span>
+              <svg
+                class="w-4 h-4 text-slate-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="12" cy="12" r="10" stroke-width="2" />
+                <path
+                  d="M12 8v4M12 16h.01"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div class="flex justify-between text-sm mb-2">
+              <span class="font-semibold text-violet-600">R$ 3.200</span>
+              <span class="text-slate-400">R$ 8.000</span>
+            </div>
+            <div class="progress-track mb-2">
+              <div class="progress-fill bg-violet-500" style="width: 40%"></div>
+            </div>
+            <p class="text-xs text-slate-400">Prazo: Jun/2027</p>
+          </div>
+
+          <div class="meta-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="meta-title">Entrada do Carro</span>
+              <svg
+                class="w-4 h-4 text-slate-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="12" cy="12" r="10" stroke-width="2" />
+                <path
+                  d="M12 8v4M12 16h.01"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div class="flex justify-between text-sm mb-2">
+              <span class="font-semibold text-emerald-600">R$ 12.500</span>
+              <span class="text-slate-400">R$ 15.000</span>
+            </div>
+            <div class="progress-track mb-2">
+              <div
+                class="progress-fill bg-emerald-500"
+                style="width: 83%"
+              ></div>
+            </div>
+            <p class="text-xs text-slate-400">Prazo: Set/2026</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      document.getElementById("menuBtn").addEventListener("click", function () {
+        var m = document.getElementById("mobileMenu");
+        m.classList.toggle("hidden");
+      });
+    </script>
+  </body>
+</html>
